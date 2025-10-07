@@ -3,7 +3,7 @@ Returns a `Response` object with `Body` methods added for convenience. So you ca
 */
 import {type KyResponse} from './response.js';
 
-export type ResponsePromise = {
+export type ResponsePromise<Res = any> = {
 	arrayBuffer: () => Promise<ArrayBuffer>;
 
 	blob: () => Promise<Blob>;
@@ -33,7 +33,7 @@ export type ResponsePromise = {
 	const result = await ky(…).json<Result>();
 	```
 	*/
-	json: <T = unknown>() => Promise<T>;
+	json: <T extends Res>() => Promise<T>;
 
 	text: () => Promise<string>;
 } & Promise<KyResponse>;

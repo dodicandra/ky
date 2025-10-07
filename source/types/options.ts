@@ -29,13 +29,13 @@ export type KyHeadersInit = NonNullable<RequestInit['headers']> | Record<string,
 Custom Ky options
 */
 
-export type KyOptions = {
+export type KyOptions<T = any> = {
 	/**
 	Shortcut for sending JSON. Use this instead of the `body` option.
 
 	Accepts any plain object or value, which will be `JSON.stringify()`'d and sent in the body with the correct header set.
 	*/
-	json?: unknown;
+	json?: T;
 
 	/**
 	User-defined JSON-parsing function.
@@ -191,7 +191,7 @@ export type KyOptionsRegistry = {[K in keyof KyOptions]-?: true};
 /**
 Options are the same as `window.fetch`, except for the KyOptions
 */
-export interface Options extends KyOptions, Omit<RequestInit, 'headers'> { // eslint-disable-line @typescript-eslint/consistent-type-definitions -- This must stay an interface so that it can be extended outside of Ky for use in `ky.create`.
+export interface Options<T = any> extends KyOptions<T>, Omit<RequestInit, 'headers'> { // eslint-disable-line @typescript-eslint/consistent-type-definitions -- This must stay an interface so that it can be extended outside of Ky for use in `ky.create`.
 	/**
 	HTTP method used to make the request.
 
